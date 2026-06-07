@@ -35,7 +35,7 @@ unsigned int	Span::shortestSpan()
 		throw std::runtime_error("runtime_error: not enough numbers to compare");
 	copy = _numbers;
 	std::sort(copy.begin(), copy.end());
-	span = copy[1] = copy[0];
+	span = copy[1] - copy[0];
 	for (unsigned int i = 1; i < copy.size() -1; i++)
 	{
 		int	tmp = copy[i + 1] - copy[i];
