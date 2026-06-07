@@ -21,7 +21,7 @@ Span::~Span(){}
 void			Span::addNumber(int number)
 {
 	if (_numbers.size() >= _N)
-		throw std::runtime_error("max quantity of numbers reached");
+		throw std::runtime_error("runtime_error: max quantity of numbers reached");
 	else
 		_numbers.push_back(number);
 }
@@ -32,7 +32,7 @@ unsigned int	Span::shortestSpan()
 	int					span;
 
 	if (_numbers.size() <= 1)
-		throw std::runtime_error("not enough numbers to compare");
+		throw std::runtime_error("runtime_error: not enough numbers to compare");
 	copy = _numbers;
 	std::sort(copy.begin(), copy.end());
 	span = copy[1] = copy[0];
@@ -51,7 +51,7 @@ unsigned int	Span::longestSpan()
 	std::vector<int>::iterator max_it;
 	
 	if (_numbers.size() <= 1)
-		throw std::runtime_error("not enough numbers to compare");
+		throw std::runtime_error("runtime_error: not enough numbers to compare");
 	min_it = std::min_element(_numbers.begin(), _numbers.end());
 	max_it = std::max_element(_numbers.begin(), _numbers.end());
 	return (*max_it - *min_it);
