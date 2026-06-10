@@ -11,6 +11,7 @@ private:
 	std::vector<int>	_numbers;
 
 public:
+	Span();
 	Span(unsigned int N);
 	Span(const Span &other);
 	Span &operator=(const Span &other);

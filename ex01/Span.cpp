@@ -2,7 +2,9 @@
 #include <algorithm>
 #include <stdexcept>
 
-Span::Span(unsigned int N) : _N(N), _numbers(){}
+Span::Span() : _N(0){}
+
+Span::Span(unsigned int N) : _N(N){}
 
 Span::Span(const Span &other) : _N(other._N), _numbers(other._numbers){}
 
