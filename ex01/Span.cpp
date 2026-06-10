@@ -31,7 +31,7 @@ void			Span::addNumber(int number)
 unsigned int	Span::shortestSpan()
 {
 	std::vector<int>	copy;
-	int					span;
+	unsigned int		span;
 
 	if (_numbers.size() <= 1)
 		throw std::runtime_error("runtime_error: not enough numbers to compare");
@@ -40,7 +40,7 @@ unsigned int	Span::shortestSpan()
 	span = copy[1] - copy[0];
 	for (unsigned int i = 1; i < copy.size() -1; i++)
 	{
-		int	tmp = copy[i + 1] - copy[i];
+		unsigned int	tmp = copy[i + 1] - copy[i];
 		if (tmp < span)
 			span = tmp;
 	}
