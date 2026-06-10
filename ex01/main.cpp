@@ -81,6 +81,50 @@ int	main()
 			std::cout << e.what() << std::endl;
 		}
 	}
+	{
+		std::cout << std::endl << "### EMPTY CONSTRUCTOR & COPY ###" << std::endl;
+		Span sp = Span();
+		try {
+			sp.addNumber(2);	
+		} catch (std::runtime_error &e) {
+			std::cout << e.what() << std::endl;
+		}
+
+		Span spa = Span(5);
+		sp = spa;
+		try {
+			sp.addNumber(2);
+			sp.addNumber(1024);
+			std::cout << "sp shortest -> " << sp.shortestSpan() << std::endl;
+			std::cout << "sp longest  -> " << sp.longestSpan() << std::endl;
+			sp.addNumber(422);
+			std::cout << "sp shortest -> " << sp.shortestSpan() << std::endl;
+			std::cout << "sp longest  -> " << sp.longestSpan() << std::endl;
+		} catch (std::runtime_error &e) {
+			std::cout << e.what() << std::endl;
+		}
+
+		try {
+			spa.addNumber(4);
+			spa.addNumber(8);
+			spa.addNumber(64);
+			std::cout << "spa shortest -> " << spa.shortestSpan() << std::endl;
+			std::cout << "spa longest  -> " << spa.longestSpan() << std::endl;
+		} catch (std::runtime_error &e) {
+			std::cout << e.what() << std::endl;
+		}
+
+		Span spb = Span(sp);
+		try {
+			spb.addNumber(-6);
+			spb.addNumber(3);
+			//spb.addNumber(-17); /* CAUSES EXCEPTION */
+			std::cout << "spb shortest -> " << spb.shortestSpan() << std::endl;
+			std::cout << "spb longest  -> " << spb.longestSpan() << std::endl;
+		} catch (std::runtime_error &e) {
+			std::cout << e.what() << std::endl;
+		}
+	}
 	/*
 	{
 		std::cout << std::endl << "### ADD RANGE TEST 20000 RANDOM ###" << std::endl;
