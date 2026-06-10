@@ -55,6 +55,13 @@ int	main()
 			++it;
 		}
 		std::stack<int> s(mstack);
+
+		// s.push(42);
+		// std::cout << std::endl << s.top() << std::endl;
+		// s.pop();
+		// std::cout << s.top() << std::endl;
+		// s.pop();
+		// std::cout << s.top() << std::endl;
 	}
 	{
 		std::cout << std::endl << "*** ITERATOR TEST ***" << std::endl;
